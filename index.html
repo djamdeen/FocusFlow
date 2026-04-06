@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FocusFlow — Application de productivité utilisant les meilleures techniques de productivité pour vous permettre de booster votre rendement">
+    <title>FocusFlow — Retrouvez votre productivité</title>
+    <style>
+       
+        :root {
+            --primary: #0f172a;         
+            --secondary: #10b981;       /* Émeraude */
+            --bg-light: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --radius: 12px;
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+        }
+
+        a {
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* BOUTONS */
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .btn-secondary span {
+            margin-right: 3px;
+           
+         }
+
+        /* 1. NAVBAR */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            height: 80px;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* 2. HERO SECTION */
+        .hero {
+            padding: 100px 0 80px;
+        }
+
+        .hero .container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--primary);
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            max-width: 500px;
+        }
+
+        .bold-text{
+            color: #10b981;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-image {
+            flex: 1;
+            background-image: url(/img/mockup-focusflow.png);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            aspect-ratio: 16/10;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            border: 8px solid white;
+        }
+
+        /* 3. FEATURES SECTION */
+        .features {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            margin-bottom: 10px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            padding: 40px;
+            border-radius: var(--radius);
+            background: var(--bg-light);
+            text-align: center;
+            border: 1px solid #f1f5f9;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.25rem;
+        }
+
+        /* 4. PRICING SECTION */
+        .pricing {
+            padding: 100px 0;
+        }
+
+        .pricing-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            flex: 1;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            border: 2px solid transparent;
+        }
+
+        .pricing-card.pro {
+            border-color: var(--primary);
+            background-color: var(--primary);
+            transform: scale(1.05);
+            position: relative;
+            box-shadow: var(--shadow-lg);
+            color: white;
+        }
+
+        .pro-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border: 2px solid white ;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+
+        .price span {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+
+        .pricing-features li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        /* 5. FOOTER */
+        footer {
+            padding: 60px 0;
+            background: var(--primary);
+            color: #94a3b8;
+        }
+
+        footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .social-links a {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+
+        .logo--footer {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        /* RESPONSIVE DESIGN (Mobile) */
+        @media (max-width: 768px) {
+            .hero {
+                text-align: center;
+                padding: 60px 0;
+            }
+
+            .hero .container {
+                flex-direction: column;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+            .hero-image {
+                min-height: 250px;
+            }
+
+            .nav-links {
+                display: none; /* Simplification mobile */
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                flex-direction: column;
+                padding: 0 20px;
+            }
+
+            .pricing-card.pro {
+                transform: scale(1);
+                order: -1; /* Met le plan payant en premier sur mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. NAVBAR -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">FocusFlow</a>
+            <ul class="nav-links">
+                <li><a href="#features">Fonctionnalités</a></li>
+                <li><a href="#pricing">Tarifs</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#pricing" class="btn btn-primary">Commencer</a>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Maîtrisez votre Temps, <span class="bold-text">Retrouvez</span>  votre Concentration</h1>
+                <p>FocusFlow combine un design minimaliste avec des protocoles de travail profond pour vous aider à atteindre vos objectifs les plus ambitieux sans épuisement.</p>
+                <div class="hero-btns">
+                    <a href="#pricing" class="btn btn-primary">Commencer gratuitement →</a>
+                    <a href="#" class="btn btn-secondary"><span><img src="/icon/demo-icon.png" alt="Icône démo"></span>Voir la démo</a>
+                </div>
+            </div>
+            <div class="hero-image">
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. FEATURES SECTION -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>L'essentiel du Travail Profond</h2>
+                <p>Tout ce dont vous avez besoin pour éliminer les distractions et maintenir une performance mentale optimale.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon"><img src="/icon/minuteur-icon.png" alt="Minuteur Focus"></span>
+                    <h3>Minuteur Focus</h3>
+                    <p>Restez dans la zone avec notre minuteur Pomodoro personnalisable. Des cycles adaptatifs conçus pour vos niveaux d'énergie spécifiques.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon"><img src="/icon/check-icon.png" alt="Gestionnaire de tâches"></span>
+                    <h3>Gestionnaire de Tâches Intelligent</h3>
+                    <p>Organisez votre journée avec des tâches intuitives en glisser-déposer. Priorisez l'essentiel et laissez le bruit s'estomper.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon"><img src="/icon/stat-icon.png" alt="Analyses et statistiques"></span>
+                    <h3>Analyses Approfondies</h3>
+                    <p>Suivez vos tendances de productivité et célébrez vos progrès avec des rapports de haute fidélité au style éditorial.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PRICING SECTION -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Investissez dans votre Concentration</h2>
+                <p>Une tarification simple pour les individus et les équipes de haute performance.</p>
+            </div>
+            <div class="pricing-grid">
+                <!-- Plan Free -->
+                <div class="pricing-card">
+                    <h3>Basic</h3>
+                    <div class="price">0€<span>/mois</span></div>
+                    <ul class="pricing-features">
+                        <li><span><img src="/icon/check2-icon.png" alt=""></span>Timer illimité</li>
+                        <li><span><img src="/icon/check2-icon.png" alt=""></span>3 listes de tâches</li>
+                        <li><span><img src="/icon/check2-icon.png" alt=""></span>Stats sur 7 jours</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Choisir Basic</a>
+                </div>
+                <!-- Plan Pro -->
+                <div class="pricing-card pro">
+                    <div class="pro-badge"><span><img src="/icon/etoile-icon.png" alt="Étoile"></span><span class="badge-text">Populaire</span></div>
+                    <h3>Pro</h3>
+                    <div class="price">7€<span>/mois</span></div>
+                    <ul class="pricing-features">
+                        <li><span><img src="/icon/check2-icon.png" alt=""></span>Projets illimités</li>
+                        <li><span><img src="/icon/check2-icon.png" alt=""></span>Synchro Cloud (Mobile/PC)</li>
+                        <li><span><img src="/icon/check2-icon.png" alt=""></span>Mode "Deep Work" strict</li>
+                        <li><span><img src="/icon/check2-icon.png" alt=""></span>Support prioritaire</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary">Passer au Pro</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <p class="logo logo--footer">FocusFlow</p>
+            <p>&copy; 2026 FocusFlow. Tous droits réservés.</p>
+            <div class="social-links">
+                <a href="#"><img src="/icon/linkedin-icon.png" alt="LinkedIn"></a>
+                <a href="#"><img src="/icon/x-icon.png" alt="X (Twitter)"></a>
+                <a href="#"><img src="/icon/instagram-icon.png" alt="Instagram"></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
